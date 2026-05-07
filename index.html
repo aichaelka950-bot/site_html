@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ElecSys Maintenance — Centre de Maintenance Industrielle</title>
+  <style>
+    /* ─── Design Variables ─── */
+    :root {
+      --bg:        #0a0e1a;
+      --bg2:       #0d1424;
+      --surface:   #111827;
+      --border:    #1e2d45;
+      --accent:    #00d4ff;
+      --accent2:   #0099cc;
+      --gold:      #f59e0b;
+      --text:      #e2e8f0;
+      --muted:     #64748b;
+      --green:     #10b981;
+      --card:      #141f35;
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* ─── SCROLLBAR ─── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--accent2); border-radius: 3px; }
+
+    /* ─── NAVBAR ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+      background: rgba(10,14,26,0.93);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 6%;
+      height: 70px;
+    }
+
+    .logo-wrap {
+      display: flex; align-items: center; gap: 14px; text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 44px; height: 44px;
+      background: linear-gradient(135deg, #0a1628, #0d2247);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 20px rgba(0,212,255,0.4), inset 0 1px 0 rgba(255,255,255,0.1);
+      border: 1px solid rgba(0,212,255,0.35);
+      flex-shrink: 0;
+    }
+
+    .logo-text {
+      font-size: 1.25rem; font-weight: 800; letter-spacing: 0.5px;
+      color: #fff;
+    }
+    .logo-text span { color: var(--accent); }
+
+    .nav-links {
+      display: flex; gap: 10px; list-style: none; align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none; color: var(--muted);
+      font-size: 0.9rem; font-weight: 600; letter-spacing: 0.4px;
+      padding: 8px 16px; border-radius: 8px;
+      transition: all 0.25s;
+    }
+
+    .nav-links a:hover {
+      background: rgba(0,212,255,0.1);
+      color: var(--accent);
+    }
+
+    .nav-links .btn-nav {
+      background: var(--accent);
+      color: #000 !important; font-weight: 700;
+      border-radius: 8px; padding: 8px 20px;
+    }
+
+    .nav-links .btn-nav:hover {
+      background: var(--accent2); color: #fff !important;
+    }
+
+    /* ─── HERO ─── */
+    #accueil {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      position: relative; overflow: hidden;
+      padding-top: 70px;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      /* Real technical background: PCB/electronics lab photo from Unsplash (free) */
+      background-image: url('https://images.unsplash.com/photo-1518770660439-4636190af475?w=1800&q=80');
+      background-size: cover;
+      background-position: center 40%;
+      background-repeat: no-repeat;
+    }
+
+    /* Dark overlay for text readability */
+    .hero-bg::before {
+      content:'';
+      position:absolute; inset:0;
+      background:
+        linear-gradient(135deg,
+          rgba(5,9,20,0.92) 0%,
+          rgba(8,14,30,0.80) 50%,
+          rgba(5,9,20,0.75) 100%
+        );
+    }
+
+    /* Circuit grid overlay */
+    .hero-bg::after {
+      content:'';
+      position:absolute; inset:0;
+      background-image:
+        linear-gradient(rgba(0,212,255,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,212,255,0.05) 1px, transparent 1px);
+      background-size: 55px 55px;
+    }
+
+    .hero-content {
+      position: relative; z-index: 1;
+      max-width: 1200px; margin: 0 auto; padding: 0 6%;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(0,212,255,0.1);
+      border: 1px solid rgba(0,212,255,0.3);
+      border-radius: 30px; padding: 6px 16px;
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 1px;
+      color: var(--accent); text-transform: uppercase; margin-bottom: 24px;
+    }
+
+    .hero-badge::before { content:'●'; font-size:8px; animation: blink 1.5s infinite; }
+
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+    .hero-title {
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      font-weight: 900; line-height: 1.1;
+      margin-bottom: 20px;
+      letter-spacing: -1px;
+    }
+
+    .hero-title .hl { color: var(--accent); }
+
+    .hero-sub {
+      font-size: 1.1rem; color: var(--muted);
+      margin-bottom: 36px; max-width: 480px;
+    }
+
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 28px; border-radius: 10px;
+      font-size: 0.95rem; font-weight: 700; cursor: pointer;
+      text-decoration: none; transition: all 0.25s; border: none;
+    }
+
+    .btn-primary {
+      background: var(--accent); color: #000;
+      box-shadow: 0 0 25px rgba(0,212,255,0.35);
+    }
+    .btn-primary:hover { background: #00b8e0; transform: translateY(-2px); }
+
+    .btn-outline {
+      background: transparent; color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* KPI cards in hero */
+    .hero-kpis {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px; padding: 24px 20px;
+      position: relative; overflow: hidden;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .kpi-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+
+    .kpi-card::before {
+      content:''; position: absolute; top:0; left:0; right:0; height:3px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+    }
+
+    .kpi-icon { font-size: 1.8rem; margin-bottom: 10px; }
+    .kpi-value { font-size: 2rem; font-weight: 900; color: var(--accent); line-height: 1; }
+    .kpi-label { font-size: 0.78rem; color: var(--muted); font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.5px; margin-top: 4px; }
+
+    /* ─── SECTIONS SHARED ─── */
+    section { padding: 100px 0; }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 6%; }
+
+    .section-tag {
+      display: inline-block;
+      background: rgba(0,212,255,0.1);
+      border: 1px solid rgba(0,212,255,0.25);
+      color: var(--accent); font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      padding: 4px 14px; border-radius: 20px; margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 900; letter-spacing: -0.5px;
+      margin-bottom: 12px;
+    }
+
+    .section-sub {
+      color: var(--muted); font-size: 1rem;
+      max-width: 600px; margin-bottom: 60px;
+    }
+
+    /* ─── SERVICES ─── */
+    #services { background: var(--bg2); }
+
+    .services-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .service-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px; padding: 32px 28px;
+      transition: all 0.3s;
+      cursor: default;
+    }
+
+    .service-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4), 0 0 0 1px rgba(0,212,255,0.15);
+    }
+
+    .srv-icon {
+      width: 54px; height: 54px;
+      background: rgba(0,212,255,0.1);
+      border-radius: 14px; display: flex; align-items: center; justify-content: center;
+      font-size: 24px; margin-bottom: 20px;
+      border: 1px solid rgba(0,212,255,0.2);
+    }
+
+    .srv-title { font-size: 1.1rem; font-weight: 800; margin-bottom: 10px; }
+
+    .srv-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.6; margin-bottom: 16px; }
+
+    .srv-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .tag {
+      background: rgba(0,212,255,0.08); color: var(--accent);
+      border: 1px solid rgba(0,212,255,0.2);
+      border-radius: 6px; padding: 2px 10px;
+      font-size: 0.73rem; font-weight: 700; letter-spacing: 0.3px;
+    }
+
+    /* ─── EQUIPEMENTS ─── */
+    #equipements { background: var(--bg); }
+
+    .equip-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .equip-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 24px 20px;
+      display: flex; flex-direction: column; gap: 10px;
+      transition: all 0.25s;
+    }
+
+    .equip-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+
+    .equip-type {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; color: var(--gold);
+      background: rgba(245,158,11,0.1);
+      border: 1px solid rgba(245,158,11,0.2);
+      border-radius: 5px; padding: 2px 8px; display: inline-block; width: fit-content;
+    }
+
+    .equip-model { font-size: 1rem; font-weight: 800; }
+    .equip-brand { font-size: 0.82rem; color: var(--muted); }
+
+    .equip-proto {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 0.78rem; color: var(--accent);
+      background: rgba(0,212,255,0.07);
+      border-radius: 6px; padding: 4px 8px;
+    }
+
+    /* ─── TARIFS ─── */
+    #tarifs { background: var(--bg2); }
+
+    .tarifs-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px; margin-top: 10px;
+    }
+
+    .tarif-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; overflow: hidden;
+      transition: all 0.3s;
+    }
+
+    .tarif-card.featured {
+      border-color: var(--accent);
+      box-shadow: 0 0 40px rgba(0,212,255,0.15);
+    }
+
+    .tarif-card:hover { transform: translateY(-6px); }
+
+    .tarif-head {
+      padding: 24px 24px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tarif-card.featured .tarif-head {
+      background: linear-gradient(135deg, rgba(0,212,255,0.15), rgba(0,85,170,0.1));
+    }
+
+    .tarif-level { font-size: 0.7rem; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+
+    .tarif-name { font-size: 1.15rem; font-weight: 800; margin-bottom: 8px; }
+
+    .tarif-price {
+      display: flex; align-items: baseline; gap: 4px;
+    }
+
+    .tarif-price .price-num {
+      font-size: 2.2rem; font-weight: 900; color: var(--accent);
+    }
+
+    .tarif-price .price-unit { font-size: 0.85rem; color: var(--muted); }
+
+    .tarif-body { padding: 20px 24px; }
+
+    .tarif-feature {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 0.88rem; color: var(--text); padding: 7px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .tarif-feature:last-child { border-bottom: none; }
+
+    .tarif-feature::before { content: '✓'; color: var(--green); font-weight: 800; }
+
+    .featured-badge {
+      background: var(--accent); color: #000;
+      font-size: 0.7rem; font-weight: 800; letter-spacing: 0.5px;
+      padding: 3px 10px; border-radius: 5px; display: inline-block; margin-bottom: 8px;
+    }
+
+    /* ─── CONTACT / RDV ─── */
+    #contact { background: var(--bg); }
+
+    .contact-wrap {
+      display: grid; grid-template-columns: 1fr 1.4fr; gap: 60px;
+      align-items: start;
+    }
+
+    .contact-info h3 {
+      font-size: 1.3rem; font-weight: 800; margin-bottom: 24px;
+    }
+
+    .info-item {
+      display: flex; gap: 14px; margin-bottom: 20px;
+    }
+
+    .info-icon {
+      width: 44px; height: 44px; flex-shrink: 0;
+      background: rgba(0,212,255,0.08);
+      border: 1px solid rgba(0,212,255,0.2);
+      border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+    }
+
+    .info-text { font-size: 0.88rem; }
+    .info-text strong { display: block; color: var(--text); margin-bottom: 2px; font-weight: 700; }
+    .info-text span { color: var(--muted); }
+
+    /* Form */
+    .rdv-form {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 40px;
+    }
+
+    .rdv-form h3 {
+      font-size: 1.3rem; font-weight: 800; margin-bottom: 6px;
+    }
+
+    .rdv-form p { color: var(--muted); font-size: 0.88rem; margin-bottom: 28px; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+
+    .form-group label {
+      font-size: 0.8rem; font-weight: 700; color: var(--muted);
+      letter-spacing: 0.4px; text-transform: uppercase;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      color: var(--text);
+      font-size: 0.92rem;
+      font-family: inherit;
+      transition: border-color 0.2s;
+      outline: none;
+      width: 100%;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(0,212,255,0.08);
+    }
+
+    .form-group select option { background: var(--surface); }
+
+    .form-group textarea { resize: vertical; min-height: 100px; }
+
+    .btn-submit {
+      width: 100%; padding: 16px;
+      background: var(--accent); color: #000;
+      border: none; border-radius: 10px;
+      font-size: 1rem; font-weight: 800; cursor: pointer;
+      transition: all 0.25s;
+      letter-spacing: 0.3px;
+    }
+
+    .btn-submit:hover {
+      background: #00b8e0; transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(0,212,255,0.3);
+    }
+
+    /* Form success */
+    .form-success {
+      display: none; text-align: center; padding: 40px 20px;
+    }
+
+    .form-success .check { font-size: 48px; margin-bottom: 14px; }
+    .form-success h4 { font-size: 1.3rem; font-weight: 800; margin-bottom: 8px; }
+    .form-success p { color: var(--muted); font-size: 0.9rem; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #070b14;
+      border-top: 1px solid var(--border);
+      padding: 60px 0 30px;
+    }
+
+    .footer-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-brand p {
+      color: var(--muted); font-size: 0.87rem; margin-top: 14px; max-width: 280px;
+      line-height: 1.7;
+    }
+
+    .footer-col h4 {
+      font-size: 0.8rem; font-weight: 800; letter-spacing: 1px;
+      text-transform: uppercase; color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    .footer-col ul { list-style: none; }
+
+    .footer-col ul li { margin-bottom: 9px; }
+
+    .footer-col ul li a {
+      color: var(--muted); text-decoration: none; font-size: 0.87rem;
+      transition: color 0.2s;
+    }
+
+    .footer-col ul li a:hover { color: var(--accent); }
+
+    .socials { display: flex; gap: 10px; margin-top: 18px; }
+
+    .social-btn {
+      width: 38px; height: 38px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 9px; display: flex; align-items: center; justify-content: center;
+      font-size: 16px; cursor: pointer; transition: all 0.2s; text-decoration: none;
+    }
+
+    .social-btn:hover {
+      border-color: var(--accent);
+      background: rgba(0,212,255,0.08);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border); padding-top: 24px;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px;
+    }
+
+    .footer-bottom p { font-size: 0.82rem; color: var(--muted); }
+    .footer-bottom span { color: var(--accent); }
+
+    /* ─── Divider ─── */
+    .divider {
+      height: 1px; background: var(--border); margin: 0;
+    }
+
+    /* ─── Scroll top ─── */
+    #scrollTop {
+      position: fixed; bottom: 28px; right: 28px;
+      width: 46px; height: 46px;
+      background: var(--accent); color: #000;
+      border: none; border-radius: 12px;
+      font-size: 18px; cursor: pointer;
+      display: none; align-items: center; justify-content: center;
+      transition: all 0.2s; z-index: 900;
+      box-shadow: 0 6px 20px rgba(0,212,255,0.35);
+    }
+
+    #scrollTop:hover { transform: translateY(-3px); }
+
+    /* ─── ANIMATIONS ─── */
+    .fade-in {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .hero-content { grid-template-columns: 1fr; }
+      .hero-kpis { grid-template-columns: repeat(2, 1fr); }
+      .contact-wrap { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      nav .nav-links { gap: 4px; }
+      nav .nav-links a { padding: 8px 10px; font-size: 0.82rem; }
+    }
+
+    @media (max-width: 620px) {
+      .nav-links { display: none; }
+      .hero-kpis { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .rdv-form { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════ NAVBAR ═══════════════════ -->
+<nav>
+  <a href="#accueil" class="logo-wrap">
+    <div class="logo-icon">
+      <!-- SVG Logo: stylized circuit + lightning bolt -->
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Circuit paths -->
+        <rect x="3" y="3" width="22" height="22" rx="4" stroke="#00d4ff" stroke-width="1.2" fill="none" opacity="0.4"/>
+        <line x1="3" y1="9" x2="8" y2="9" stroke="#00d4ff" stroke-width="1.2" opacity="0.6"/>
+        <line x1="20" y1="9" x2="25" y2="9" stroke="#00d4ff" stroke-width="1.2" opacity="0.6"/>
+        <line x1="3" y1="19" x2="8" y2="19" stroke="#00d4ff" stroke-width="1.2" opacity="0.6"/>
+        <line x1="20" y1="19" x2="25" y2="19" stroke="#00d4ff" stroke-width="1.2" opacity="0.6"/>
+        <circle cx="8" cy="9" r="1.5" fill="#00d4ff" opacity="0.8"/>
+        <circle cx="20" cy="9" r="1.5" fill="#00d4ff" opacity="0.8"/>
+        <circle cx="8" cy="19" r="1.5" fill="#00d4ff" opacity="0.8"/>
+        <circle cx="20" cy="19" r="1.5" fill="#00d4ff" opacity="0.8"/>
+        <!-- Lightning bolt -->
+        <path d="M16 5L10 15H14L12 23L19 12H15L16 5Z" fill="#00d4ff" filter="drop-shadow(0 0 4px #00d4ff)"/>
+      </svg>
+    </div>
+    <div class="logo-text"><span>Elec</span>Sys <span style="color:#fff;font-weight:400;font-size:0.95rem">Maintenance</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#accueil">Accueil</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#equipements">Équipements</a></li>
+    <li><a href="#tarifs">Tarifs</a></li>
+    <li><a href="#contact" class="btn-nav">Prendre RDV</a></li>
+  </ul>
+</nav>
+
+<!-- ═══════════════════ HERO ═══════════════════ -->
+<section id="accueil">
+  <div class="hero-bg"></div>
+  <div class="hero-content container">
+    <div class="hero-left fade-in">
+      <div class="hero-badge">Centre de maintenance industrielle certifié</div>
+      <h1 class="hero-title">
+        Expertise technique<br>pour vos <span class="hl">systèmes embarqués</span>
+      </h1>
+      <p class="hero-sub">
+        ElecSys Maintenance assure le diagnostic, la réparation et la mise à jour de vos équipements électroniques industriels — PLCs, variateurs, cartes embarquées, modules IoT — avec réactivité et précision.
+      </p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn btn-primary">📅 Prendre un RDV</a>
+        <a href="#services" class="btn btn-outline">Voir nos services ↓</a>
+      </div>
+    </div>
+
+    <div class="hero-kpis fade-in" style="transition-delay:0.2s">
+      <div class="kpi-card">
+        <div class="kpi-icon">🏭</div>
+        <div class="kpi-value">15</div>
+        <div class="kpi-label">Clients industriels</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon">🔧</div>
+        <div class="kpi-value">30</div>
+        <div class="kpi-label">Interventions / an</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon">📦</div>
+        <div class="kpi-value">25+</div>
+        <div class="kpi-label">Composants en stock</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon">💰</div>
+        <div class="kpi-value">55K</div>
+        <div class="kpi-label">CA TTC (DH)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════ SERVICES ═══════════════════ -->
+<section id="services">
+  <div class="container">
+    <div class="fade-in">
+      <div class="section-tag">Nos Prestations</div>
+      <h2 class="section-title">Services spécialisés</h2>
+      <p class="section-sub">Nos techniciens et ingénieurs prennent en charge l'intégralité du cycle de maintenance de vos équipements électroniques embarqués.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card fade-in">
+        <div class="srv-icon">🔍</div>
+        <div class="srv-title">Diagnostic électronique</div>
+        <div class="srv-desc">Identification précise des pannes par oscilloscope, mesure de continuité, débogage JTAG et outils spécialisés. Court-circuits, surtensions, composants défectueux.</div>
+        <div class="srv-tags">
+          <span class="tag">Oscilloscope</span>
+          <span class="tag">JTAG</span>
+          <span class="tag">Multimètre</span>
+        </div>
+      </div>
+
+      <div class="service-card fade-in">
+        <div class="srv-icon">💾</div>
+        <div class="srv-title">Reprogrammation & Firmware</div>
+        <div class="srv-desc">Mise à jour et refonte de programmes sur API/PLC (Siemens S7, Modicon), microcontrôleurs STM32, ESP32 et cartes embarquées Arduino / Raspberry Pi.</div>
+        <div class="srv-tags">
+          <span class="tag">PLC</span>
+          <span class="tag">STM32</span>
+          <span class="tag">ESP32</span>
+          <span class="tag">OTA</span>
+        </div>
+      </div>
+
+      <div class="service-card fade-in">
+        <div class="srv-icon">📏</div>
+        <div class="srv-title">Calibration de capteurs</div>
+        <div class="srv-desc">Recalibration des capteurs de pression, température, courant, distance ToF et accéléromètres pour garantir des mesures conformes aux standards industriels.</div>
+        <div class="srv-tags">
+          <span class="tag">BMP280</span>
+          <span class="tag">DHT22</span>
+          <span class="tag">ACS712</span>
+        </div>
+      </div>
+
+      <div class="service-card fade-in">
+        <div class="srv-icon">🛠️</div>
+        <div class="srv-title">Réparation de cartes</div>
+        <div class="srv-desc">Remplacement de composants CMS (MOSFET, condensateurs, régulateurs, IGBT), refusion et inspection BGA, réparation d'écrans HMI et modules d'E/S.</div>
+        <div class="srv-tags">
+          <span class="tag">SMD</span>
+          <span class="tag">IGBT</span>
+          <span class="tag">HMI</span>
+          <span class="tag">BGA</span>
+        </div>
+      </div>
+
+      <div class="service-card fade-in">
+        <div class="srv-icon">🔄</div>
+        <div class="srv-title">Remplacement de modules</div>
+        <div class="srv-desc">Substitution de modules défaillants : Ethernet, CAN, RS-485, Zigbee, Wi-Fi ESP32, I/O digitaux-analogiques et modules d'alimentation industriels.</div>
+        <div class="srv-tags">
+          <span class="tag">RS-485</span>
+          <span class="tag">CAN Bus</span>
+          <span class="tag">Zigbee</span>
+        </div>
+      </div>
+
+      <div class="service-card fade-in">
+        <div class="srv-icon">🌐</div>
+        <div class="srv-title">Maintenance IoT</div>
+        <div class="srv-desc">Déploiement, supervision et maintenance de systèmes IoT industriels : configuration MQTT, intégration cloud, mises à jour OTA sécurisées et surveillance réseau.</div>
+        <div class="srv-tags">
+          <span class="tag">MQTT</span>
+          <span class="tag">Wi-Fi</span>
+          <span class="tag">MODBUS</span>
+          <span class="tag">I2C</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════ ÉQUIPEMENTS ═══════════════════ -->
+<section id="equipements">
+  <div class="container">
+    <div class="fade-in">
+      <div class="section-tag">Parc équipements</div>
+      <h2 class="section-title">Équipements pris en charge</h2>
+      <p class="section-sub">Nous intervenons sur une large gamme d'équipements des grands fabricants industriels. Voici un aperçu des modèles présents dans notre base de suivi.</p>
+    </div>
+
+    <div class="equip-grid">
+      <div class="equip-card fade-in">
+        <span class="equip-type">PLC</span>
+        <div class="equip-model">Siemens S7-300 / S7-1500</div>
+        <div class="equip-brand">Siemens · 220V</div>
+        <div class="equip-proto">🔗 MODBUS / Ethernet</div>
+      </div>
+
+      <div class="equip-card fade-in">
+        <span class="equip-type">PLC</span>
+        <div class="equip-model">Modicon M340 / M580</div>
+        <div class="equip-brand">Schneider Electric · 24V</div>
+        <div class="equip-proto">🔗 Ethernet / MODBUS</div>
+      </div>
+
+      <div class="equip-card fade-in">
+        <span class="equip-type">Variateur</span>
+        <div class="equip-model">ATV320 · SINAMICS G120</div>
+        <div class="equip-brand">Schneider / Siemens · 380V</div>
+        <div class="equip-proto">🔗 MODBUS</div>
+      </div>
+
+      <div class="equip-card fade-in">
+        <span class="equip-type">Variateur</span>
+        <div class="equip-model">ACS580 / ACS880</div>
+        <div class="equip-brand">ABB · 380V</div>
+        <div class="equip-proto">🔗 CAN Bus / Ethernet</div>
+      </div>
+
+      <div class="equip-card fade-in">
+        <span class="equip-type">Carte Embarquée</span>
+        <div class="equip-model">STM32F4 · ESP32-WROOM</div>
+        <div class="equip-brand">STMicroelectronics / Espressif · 5V</div>
+        <div class="equip-proto">🔗 UART / SPI / Wi-Fi</div>
+      </div>
+
+      <div class="equip-card fade-in">
+        <span class="equip-type">Carte Embarquée</span>
+        <div class="equip-model">Raspberry Pi 4 / Pi 5</div>
+        <div class="equip-brand">Raspberry Pi Foundation · 5V</div>
+        <div class="equip-proto">🔗 Wi-Fi / SPI</div>
+      </div>
+
+      <div class="equip-card fade-in">
+        <span class="equip-type">Module IoT</span>
+        <div class="equip-model">ESP32-S3 · Portenta H7</div>
+        <div class="equip-brand">Espressif / Arduino · 3.3V</div>
+        <div class="equip-proto">🔗 Wi-Fi / BLE</div>
+      </div>
+
+      <div class="equip-card fade-in">
+        <span class="equip-type">Capteur</span>
+        <div class="equip-model">VL53L1X · LSM6DSO</div>
+        <div class="equip-brand">STMicroelectronics · 3.3V</div>
+        <div class="equip-proto">🔗 I2C / SPI</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════ TARIFS ═══════════════════ -->
+<section id="tarifs">
+  <div class="container">
+    <div class="fade-in">
+      <div class="section-tag">Grille tarifaire</div>
+      <h2 class="section-title">Tarifs transparents</h2>
+      <p class="section-sub">Taux horaires HT selon le niveau de qualification du technicien affecté. TVA 20% applicable. Composants facturés séparément.</p>
+    </div>
+
+    <div class="tarifs-grid">
+      <!-- Technicien Junior -->
+      <div class="tarif-card fade-in">
+        <div class="tarif-head">
+          <div class="tarif-level">Niveau 1 — Technicien Junior</div>
+          <div class="tarif-name">Maintenance de base</div>
+          <div class="tarif-price">
+            <span class="price-num">200</span>
+            <span class="price-unit">DH / heure HT</span>
+          </div>
+        </div>
+        <div class="tarif-body">
+          <div class="tarif-feature">Diagnostic de premier niveau</div>
+          <div class="tarif-feature">Calibration capteurs standards</div>
+          <div class="tarif-feature">Remplacement modules simples</div>
+          <div class="tarif-feature">Mise à jour firmware OTA</div>
+          <div class="tarif-feature">Rapport d'intervention inclus</div>
+        </div>
+      </div>
+
+      <!-- Technicien Senior -->
+      <div class="tarif-card featured fade-in">
+        <div class="tarif-head">
+          <div class="featured-badge">⭐ Le plus demandé</div>
+          <div class="tarif-level">Niveau 2 — Technicien Senior</div>
+          <div class="tarif-name">Réparation & Reprogrammation</div>
+          <div class="tarif-price">
+            <span class="price-num">350</span>
+            <span class="price-unit">DH / heure HT</span>
+          </div>
+        </div>
+        <div class="tarif-body">
+          <div class="tarif-feature">Diagnostic avancé (oscilloscope, JTAG)</div>
+          <div class="tarif-feature">Reprogrammation PLC & microcontrôleurs</div>
+          <div class="tarif-feature">Réparation cartes électroniques</div>
+          <div class="tarif-feature">Configuration protocoles industriels</div>
+          <div class="tarif-feature">Support IoT & communication réseau</div>
+          <div class="tarif-feature">Rapport technique détaillé inclus</div>
+        </div>
+      </div>
+
+      <!-- Expert -->
+      <div class="tarif-card fade-in">
+        <div class="tarif-head">
+          <div class="tarif-level">Niveau 3 — Expert IoT & Systèmes</div>
+          <div class="tarif-name">Diagnostic Expertise</div>
+          <div class="tarif-price">
+            <span class="price-num">500</span>
+            <span class="price-unit">DH / heure HT</span>
+          </div>
+        </div>
+        <div class="tarif-body">
+          <div class="tarif-feature">Diagnostic systèmes complexes</div>
+          <div class="tarif-feature">Reprogrammation API industriels avancés</div>
+          <div class="tarif-feature">Réparation cartes CPU & HMI</div>
+          <div class="tarif-feature">Intégration IoT & Cloud industriel</div>
+          <div class="tarif-feature">Audit complet du parc équipements</div>
+          <div class="tarif-feature">Formation équipe technique incluse</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fade-in" style="margin-top:30px; padding:20px 24px; background:rgba(245,158,11,0.07); border:1px solid rgba(245,158,11,0.25); border-radius:12px; font-size:0.88rem; color:var(--muted);">
+      ⚠️ <strong style="color:var(--gold)">Note :</strong> Les tarifs ci-dessus correspondent au coût de main-d'œuvre spécialisée (HT). Les composants électroniques utilisés lors des interventions sont facturés séparément aux prix indiqués dans notre catalogue. TVA de 20% appliquée sur le montant total HT.
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════ CONTACT / RDV ═══════════════════ -->
+<section id="contact">
+  <div class="container">
+    <div class="fade-in">
+      <div class="section-tag">Contact & RDV</div>
+      <h2 class="section-title">Demandez une intervention</h2>
+      <p class="section-sub">Remplissez le formulaire ci-dessous et notre équipe vous recontactera sous 24h pour planifier votre intervention.</p>
+    </div>
+
+    <div class="contact-wrap">
+      <!-- Infos -->
+      <div class="contact-info fade-in">
+        <h3>Coordonnées du centre</h3>
+
+        <div class="info-item">
+          <div class="info-icon">📍</div>
+          <div class="info-text">
+            <strong>Adresse</strong>
+            <span>Zone Industrielle Ain Sebaa, Casablanca, Maroc</span>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon">📞</div>
+          <div class="info-text">
+            <strong>Téléphone</strong>
+            <span>+212 522 00 11 22</span>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon">✉️</div>
+          <div class="info-text">
+            <strong>Email</strong>
+            <span>contact@elecsys-maintenance.ma</span>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon">🕐</div>
+          <div class="info-text">
+            <strong>Horaires</strong>
+            <span>Lun–Ven : 08h00–18h00<br>Sam : 09h00–13h00</span>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon">🌍</div>
+          <div class="info-text">
+            <strong>Zones d'intervention</strong>
+            <span>Casablanca · Rabat · Tanger · Fès · Marrakech · Khouribga · Mohammedia</span>
+          </div>
+        </div>
+
+        <div class="socials">
+          <a href="#" class="social-btn" title="LinkedIn">💼</a>
+          <a href="#" class="social-btn" title="Facebook">📘</a>
+          <a href="#" class="social-btn" title="WhatsApp">💬</a>
+          <a href="#" class="social-btn" title="Email">📧</a>
+        </div>
+      </div>
+
+      <!-- Formulaire -->
+      <div class="rdv-form fade-in" style="transition-delay:0.15s">
+        <h3>📅 Formulaire de rendez-vous</h3>
+        <p>Décrivez votre besoin — nous vous proposons le technicien adapté.</p>
+
+        <div id="formBody">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Raison sociale *</label>
+              <input type="text" placeholder="Ex : BMCE Industrial" required />
+            </div>
+            <div class="form-group">
+              <label>Responsable technique *</label>
+              <input type="text" placeholder="Nom Prénom" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Email professionnel *</label>
+              <input type="email" placeholder="nom@entreprise.ma" required />
+            </div>
+            <div class="form-group">
+              <label>Téléphone</label>
+              <input type="tel" placeholder="+212 6XX XXX XXX" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Type d'équipement *</label>
+              <select required>
+                <option value="">— Sélectionner —</option>
+                <option>PLC / Automate industriel</option>
+                <option>Variateur de fréquence</option>
+                <option>Carte embarquée (STM32, ESP32…)</option>
+                <option>Module IoT</option>
+                <option>Capteur / Transducteur</option>
+                <option>Régulateur industriel</option>
+                <option>Autre</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Type d'intervention *</label>
+              <select required>
+                <option value="">— Sélectionner —</option>
+                <option>Diagnostic</option>
+                <option>Reprogrammation</option>
+                <option>Calibration</option>
+                <option>Réparation carte</option>
+                <option>Mise à jour firmware</option>
+                <option>Remplacement module</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Date souhaitée</label>
+              <input type="date" />
+            </div>
+            <div class="form-group">
+              <label>Niveau d'urgence</label>
+              <select>
+                <option>Standard (3–5 jours)</option>
+                <option>Urgent (24–48h)</option>
+                <option>Critique (même journée)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Description de la panne / besoin</label>
+            <textarea placeholder="Décrivez le problème observé, le numéro de série de l'équipement, le contexte…"></textarea>
+          </div>
+
+          <div style="background:rgba(0,212,255,0.05);border:1px solid rgba(0,212,255,0.15);border-radius:10px;padding:14px 16px;margin-bottom:16px;font-size:0.82rem;color:var(--muted);line-height:1.6;">
+            🔒 <strong style="color:var(--text)">Confidentialité & délai de réponse :</strong><br>
+            Vos données sont utilisées uniquement pour traiter votre demande d'intervention et ne sont pas partagées avec des tiers (conformément à la politique de protection des données personnelles). Notre équipe vous confirmera le rendez-vous <strong style="color:var(--accent)">sous 24 heures ouvrables</strong>.
+          </div>
+
+          <button type="button" class="btn-submit" onclick="submitForm()">
+            ✔ Envoyer la demande d'intervention
+          </button>
+        </div>
+
+        <div class="form-success" id="formSuccess">
+          <div class="check">✅</div>
+          <h4>Demande envoyée avec succès !</h4>
+          <p>Notre équipe technique vous contactera dans les 24 heures pour confirmer le rendez-vous et vous affecter le technicien le mieux adapté à votre besoin.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ FOOTER ═══════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:4px;">
+          <div class="logo-icon" style="width:40px;height:40px;">
+            <svg width="24" height="24" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="3" y="3" width="22" height="22" rx="4" stroke="#00d4ff" stroke-width="1.2" fill="none" opacity="0.4"/>
+              <line x1="3" y1="9" x2="8" y2="9" stroke="#00d4ff" stroke-width="1.2" opacity="0.6"/>
+              <line x1="20" y1="9" x2="25" y2="9" stroke="#00d4ff" stroke-width="1.2" opacity="0.6"/>
+              <line x1="3" y1="19" x2="8" y2="19" stroke="#00d4ff" stroke-width="1.2" opacity="0.6"/>
+              <line x1="20" y1="19" x2="25" y2="19" stroke="#00d4ff" stroke-width="1.2" opacity="0.6"/>
+              <circle cx="8" cy="9" r="1.5" fill="#00d4ff" opacity="0.8"/>
+              <circle cx="20" cy="9" r="1.5" fill="#00d4ff" opacity="0.8"/>
+              <circle cx="8" cy="19" r="1.5" fill="#00d4ff" opacity="0.8"/>
+              <circle cx="20" cy="19" r="1.5" fill="#00d4ff" opacity="0.8"/>
+              <path d="M16 5L10 15H14L12 23L19 12H15L16 5Z" fill="#00d4ff"/>
+            </svg>
+          </div>
+          <span style="font-size:1.1rem;font-weight:800;"><span style="color:var(--accent)">Elec</span>Sys <span style="color:#fff;font-weight:400;font-size:0.9rem">Maintenance</span></span>
+        </div>
+        <p>Centre spécialisé dans la maintenance des équipements électroniques et des systèmes embarqués industriels. Diagnostic, réparation, calibration et mise à jour firmware depuis Casablanca.</p>
+        <div class="socials" style="margin-top:14px;">
+          <a href="#" class="social-btn">💼</a>
+          <a href="#" class="social-btn">📘</a>
+          <a href="#" class="social-btn">💬</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Diagnostic électronique</a></li>
+          <li><a href="#services">Reprogrammation</a></li>
+          <li><a href="#services">Calibration capteurs</a></li>
+          <li><a href="#services">Réparation cartes</a></li>
+          <li><a href="#services">Firmware & OTA</a></li>
+          <li><a href="#services">Maintenance IoT</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Équipements</h4>
+        <ul>
+          <li><a href="#equipements">PLC Siemens / Schneider</a></li>
+          <li><a href="#equipements">Variateurs ABB</a></li>
+          <li><a href="#equipements">STM32 / ESP32</a></li>
+          <li><a href="#equipements">Raspberry Pi</a></li>
+          <li><a href="#equipements">Capteurs industriels</a></li>
+          <li><a href="#equipements">Modules IoT</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="#">📍 Casablanca, Maroc</a></li>
+          <li><a href="#">📞 +212 522 00 11 22</a></li>
+          <li><a href="#">✉️ contact@elecsys-maintenance.ma</a></li>
+          <li><a href="#contact">📅 Prendre RDV</a></li>
+          <li><a href="#">📄 Mentions légales</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025–2026 <span>ElecSys Maintenance</span>. Tous droits réservés.</p>
+      <p style="text-align:center; font-size:0.8rem; color:var(--muted);">
+        Réalisé par <span style="color:var(--accent); font-weight:700;">Aicha El Kahan &amp; Meriem Ait El Haj</span> · GESE 1ère Année 2025–2026
+      </p>
+      <p>Module <span>Power Skills</span> · Prof. <span>A. AZMANI</span></p>
+    </div>
+  </div>
+</footer>
+
+<!-- Scroll to top -->
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+  // ─── Scroll animations ───
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // ─── Scroll top button ───
+  window.addEventListener('scroll', () => {
+    const btn = document.getElementById('scrollTop');
+    btn.style.display = window.scrollY > 400 ? 'flex' : 'none';
+  });
+
+  // ─── Form submission simulation ───
+  function submitForm() {
+    const inputs = document.querySelectorAll('#formBody input[required], #formBody select[required]');
+    let valid = true;
+    inputs.forEach(inp => {
+      if (!inp.value.trim()) { inp.style.borderColor = '#ef4444'; valid = false; }
+      else inp.style.borderColor = '';
+    });
+    if (!valid) { alert('Veuillez remplir tous les champs obligatoires (*)'); return; }
+    document.getElementById('formBody').style.display = 'none';
+    document.getElementById('formSuccess').style.display = 'block';
+  }
+
+  // ─── Active nav link on scroll ───
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = '';
+      if (a.getAttribute('href') === '#' + current) a.style.color = 'var(--accent)';
+    });
+  });
+</script>
+</body>
+</html>
